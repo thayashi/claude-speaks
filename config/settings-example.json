@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ \"$CLAUDE_VOICE\" = \"1\" ]; then if [ \"$CLAUDE_TTS\" = \"kokoro\" ]; then python3 $HOME/.claude/hooks/kokoro-client.py; else $HOME/.claude/hooks/say-simple.sh; fi; fi",
+            "timeout": 30,
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

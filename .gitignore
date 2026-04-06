@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.venv/
+uv.lock
+
+# Runtime files
+*.fifo
+*.pid
+*.log
+*.wav
+
+# OS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
+
+# Certs (local only)
+certs.pem
