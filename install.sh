@@ -41,21 +41,17 @@ mkdir -p "$UV_PROJECT"
 
 # Copy files
 echo "[2/4] Copying files..."
-cp "$SCRIPT_DIR/src/kokoro-daemon.py" "$HOOK_DIR/"
-cp "$SCRIPT_DIR/src/kokoro-client.py" "$HOOK_DIR/"
-cp "$SCRIPT_DIR/src/say-simple.sh" "$HOOK_DIR/"
-cp "$SCRIPT_DIR/src/kokoro-daemon.sh" "$HOOK_DIR/"
+EXECUTABLES=(kokoro-daemon.py kokoro-client.py say-simple.sh kokoro-daemon.sh)
+for f in "${EXECUTABLES[@]}"; do
+  cp "$SCRIPT_DIR/src/$f" "$HOOK_DIR/"
+  chmod +x "$HOOK_DIR/$f"
+done
 cp "$SCRIPT_DIR/config/pyproject.toml" "$UV_PROJECT/"
-
-chmod +x "$HOOK_DIR/kokoro-daemon.py"
-chmod +x "$HOOK_DIR/kokoro-client.py"
-chmod +x "$HOOK_DIR/say-simple.sh"
-chmod +x "$HOOK_DIR/kokoro-daemon.sh"
 
 # Install Python dependencies
 echo "[3/4] Installing Python dependencies (this may take a minute)..."
 cd "$UV_PROJECT"
-if [[ -n "$UV_NATIVE_TLS" ]]; then
+if [[ -n "${UV_NATIVE_TLS:-}" ]]; then
   uv sync --python-preference only-system
 else
   uv sync || {
